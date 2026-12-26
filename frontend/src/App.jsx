@@ -3,7 +3,8 @@ import ComplaintMap, { getValidCoords } from "./components/ComplaintMap";
 import ComplaintCard3D, { isSafeHttpUrl } from "./components/ComplaintCard3D";
 import AnalyticsPanel from "./components/AnalyticsPanel";
 
-const API_BASE = "http://localhost:5000/api/complaints";
+const API_ROOT = (import.meta.env.VITE_API_URL || "http://localhost:5000").replace(/\/+$/, "");
+const API_BASE = `${API_ROOT}/api/complaints`;
 
 const CATEGORIES = ["Road", "Streetlight", "Garbage", "Water", "Drainage", "Other"];
 const SEVERITIES = ["Low", "Medium", "High", "Critical"];
