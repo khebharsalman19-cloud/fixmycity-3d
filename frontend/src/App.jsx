@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import ComplaintMap, { getValidCoords } from "./components/ComplaintMap";
 
 const API_BASE = "http://localhost:5000/api/complaints";
 
@@ -13,6 +14,8 @@ const INITIAL_FORM = {
   severity: "Medium",
   location: "",
   ward: "Ward 1",
+  latitude: "",
+  longitude: "",
   reportedBy: "",
   imageUrl: ""
 };
@@ -23,12 +26,16 @@ export default function App() {
   const [error, setError] = useState("");
   const [toast, setToast] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [gpsLoading, setGpsLoading] = useState(false);
   const [busyId, setBusyId] = useState(null);
   const [statusFilter, setStatusFilter] = useState("All");
   const [categoryFilter, setCategoryFilter] = useState("All");
   const [formData, setFormData] = useState(INITIAL_FORM);
+  const [focusTarget, setFocusTarget] = useState(null);
+  const [fitSignal, setFitSignal] = useState(0);
 
   const toastTimer = useRef(null);
+  const mapSectionRef = useRef(null);
 
   function showToast(message) {
     setToast(message);
@@ -37,7 +44,7 @@ export default function App() {
     }
     toastTimer.current = setTimeout(() => {
       setToast("");
-    }, 3000);
+    }, 3200);
   }
 
   async function fetchComplaints() {
@@ -75,6 +82,70 @@ export default function App() {
     }));
   }
 
+  function handleMapClick(lat, lng) {
+    setFormData((prev) => ({
+      ...prev,
+      latitude: String(lat),
+      longitude: String(lng)
+    }));
+    showToast(`Map pin set thayu: ${lat}, ${lng}`);
+  }
+
+  function handleClearPin() {
+    setFormData((prev) => ({
+      ...prev,
+      latitude: "",
+      longitude: ""
+    }));
+  }
+
+  function handleUseGps() {
+    if (!navigator.geolocation) {
+      showToast("Aa browser GPS support nathi kartu. Map par click kari ne pin set kar.");
+      return;
+    }
+
+    setGpsLoading(true);
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const lat = Number(position.coords.latitude.toFixed(6));
+        const lng = Number(position.coords.longitude.toFixed(6));
+        setFormData((prev) => ({
+          ...prev,
+          latitude: String(lat),
+          longitude: String(lng)
+        }));
+        setFocusTarget({ id: null, lat, lng, nonce: Date.now() });
+        setGpsLoading(false);
+        showToast(`GPS location mali gayu: ${lat}, ${lng}`);
+      },
+      (geoError) => {
+        setGpsLoading(false);
+        if (geoError.code === 1) {
+          showToast("Location permission deny thai. Map par click kari ne pin set kar.");
+        } else if (geoError.code === 3) {
+          showToast("GPS timeout thayu. Map par click kari ne pin set kar.");
+        } else {
+          showToast("Location na malyu. Map par click kari ne pin set kar.");
+        }
+      },
+      { enableHighAccuracy: true, timeout: 10000 }
+    );
+  }
+
+  function handleViewOnMap(item) {
+    const coords = getValidCoords(item);
+    if (!coords) return;
+
+    mapSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    setFocusTarget({
+      id: item._id,
+      lat: coords[0],
+      lng: coords[1],
+      nonce: Date.now()
+    });
+  }
+
   async function handleSubmit(e) {
     e.preventDefault();
     const title = formData.title.trim();
@@ -84,6 +155,21 @@ export default function App() {
     if (!title || !description || !location) {
       showToast("Title, Description, ane Location bharva jaruri chhe!");
       return;
+    }
+
+    const hasLat = formData.latitude.trim() !== "";
+    const hasLng = formData.longitude.trim() !== "";
+    let coords = null;
+
+    if (hasLat || hasLng) {
+      coords = getValidCoords({
+        latitude: formData.latitude.trim(),
+        longitude: formData.longitude.trim()
+      });
+      if (!coords) {
+        showToast("Latitude (-90 thi 90) ane Longitude (-180 thi 180) banne sacha lakho athva khali rakho.");
+        return;
+      }
     }
 
     setSubmitting(true);
@@ -97,6 +183,8 @@ export default function App() {
         severity: formData.severity,
         location,
         ward: formData.ward.trim() || "Ward 1",
+        latitude: coords ? coords[0] : null,
+        longitude: coords ? coords[1] : null,
         reportedBy: formData.reportedBy.trim() || "Citizen",
         imageUrl: formData.imageUrl.trim()
       };
@@ -118,6 +206,16 @@ export default function App() {
       setFormData(INITIAL_FORM);
       setStatusFilter("All");
       setCategoryFilter("All");
+
+      if (coords) {
+        setFocusTarget({
+          id: result.data._id,
+          lat: coords[0],
+          lng: coords[1],
+          nonce: Date.now()
+        });
+      }
+
       showToast("Complaint MongoDB ma save thai gai!");
     } catch (err) {
       setError(err.message || "Complaint mokalvama error aavi.");
@@ -218,6 +316,9 @@ export default function App() {
     return matchStatus && matchCategory;
   });
 
+  const mappedCount = filteredComplaints.filter((item) => getValidCoords(item) !== null).length;
+  const unmappedCount = filteredComplaints.length - mappedCount;
+
   const serverStatusClass = loading ? "checking" : error ? "offline" : "online";
   const serverStatusText = loading
     ? "Connecting..."
@@ -266,6 +367,55 @@ export default function App() {
             <div className="stat-label">Total Upvotes</div>
             <div className="stat-value">{totalUpvotes}</div>
           </div>
+        </section>
+
+        <section className="map-section" ref={mapSectionRef} aria-label="Live issue map">
+          <div className="map-header">
+            <div>
+              <h2>Live Issue Map ({mappedCount} Pinned)</h2>
+              <p className="map-subtitle">
+                Map par koi pan jagya e click kari ne navi complaint nu GPS location select karo.
+              </p>
+            </div>
+            <div className="map-controls">
+              <span className="legend-item">
+                <span className="legend-dot dot-pending" /> Pending
+              </span>
+              <span className="legend-item">
+                <span className="legend-dot dot-progress" /> In Progress
+              </span>
+              <span className="legend-item">
+                <span className="legend-dot dot-resolved" /> Resolved
+              </span>
+              <span className="legend-item">
+                <span className="legend-dot dot-picked" /> Selected
+              </span>
+              <button
+                type="button"
+                className="fit-btn"
+                onClick={() => setFitSignal((n) => n + 1)}
+              >
+                Fit All Pins
+              </button>
+            </div>
+          </div>
+
+          <div className="map-frame">
+            <ComplaintMap
+              complaints={filteredComplaints}
+              selectedLat={formData.latitude}
+              selectedLng={formData.longitude}
+              onMapClick={handleMapClick}
+              focusTarget={focusTarget}
+              fitSignal={fitSignal}
+            />
+          </div>
+
+          {unmappedCount > 0 ? (
+            <p className="map-footnote">
+              Note: {unmappedCount} complaint ma GPS pin nathi (e niche board ma dekhashe). Navi complaints mate GPS button ke map click vapro.
+            </p>
+          ) : null}
         </section>
 
         <div className="workspace">
@@ -346,6 +496,62 @@ export default function App() {
                   onChange={handleInputChange}
                   required
                 />
+              </div>
+
+              <div className="gps-box">
+                <div className="gps-header">
+                  <span className="gps-title">GPS Coordinates (Optional)</span>
+                  <div className="gps-buttons">
+                    <button
+                      type="button"
+                      className="gps-btn"
+                      onClick={handleUseGps}
+                      disabled={gpsLoading}
+                    >
+                      {gpsLoading ? "Finding..." : "Use My GPS"}
+                    </button>
+                    {formData.latitude || formData.longitude ? (
+                      <button
+                        type="button"
+                        className="clear-pin-btn"
+                        onClick={handleClearPin}
+                      >
+                        Clear Pin
+                      </button>
+                    ) : null}
+                  </div>
+                </div>
+
+                <div className="form-row">
+                  <div className="form-group">
+                    <label htmlFor="latitude">Latitude</label>
+                    <input
+                      id="latitude"
+                      name="latitude"
+                      type="number"
+                      step="any"
+                      placeholder="Ex: 21.5222"
+                      value={formData.latitude}
+                      onChange={handleInputChange}
+                    />
+                  </div>
+                  <div className="form-group">
+                    <label htmlFor="longitude">Longitude</label>
+                    <input
+                      id="longitude"
+                      name="longitude"
+                      type="number"
+                      step="any"
+                      placeholder="Ex: 70.4579"
+                      value={formData.longitude}
+                      onChange={handleInputChange}
+                    />
+                  </div>
+                </div>
+
+                <p className="gps-hint">
+                  Upar map par click karsho to aa banne box automatic bharai jashe.
+                </p>
               </div>
 
               <div className="form-row">
@@ -449,6 +655,7 @@ export default function App() {
                     .replace(" ", "-");
                   const severityClass = (item.severity || "Medium").toLowerCase();
                   const isBusy = busyId === item._id;
+                  const coords = getValidCoords(item);
 
                   return (
                     <article key={item._id} className="complaint-card">
@@ -483,17 +690,34 @@ export default function App() {
                         <span>Ward: {item.ward || "Ward 1"}</span>
                         <span>By: {item.reportedBy || "Citizen"}</span>
                         <span>Date: {formatDate(item.createdAt)}</span>
+                        {coords ? (
+                          <span className="coords-pill">
+                            GPS: {coords[0].toFixed(4)}, {coords[1].toFixed(4)}
+                          </span>
+                        ) : null}
                       </div>
 
                       <div className="card-actions">
-                        <button
-                          type="button"
-                          className="upvote-btn"
-                          disabled={isBusy}
-                          onClick={() => handleUpvote(item._id)}
-                        >
-                          ▲ Me Too ({item.upvotes || 0})
-                        </button>
+                        <div className="left-actions">
+                          <button
+                            type="button"
+                            className="upvote-btn"
+                            disabled={isBusy}
+                            onClick={() => handleUpvote(item._id)}
+                          >
+                            ▲ Me Too ({item.upvotes || 0})
+                          </button>
+
+                          {coords ? (
+                            <button
+                              type="button"
+                              className="map-jump-btn"
+                              onClick={() => handleViewOnMap(item)}
+                            >
+                              Map par juo
+                            </button>
+                          ) : null}
+                        </div>
 
                         <div className="right-actions">
                           <select
@@ -532,7 +756,7 @@ export default function App() {
       </main>
 
       <footer className="footer">
-        FixMyCity 3D • Built with React, Node.js, Express & MongoDB Atlas
+        FixMyCity 3D • Built with React, Node.js, Express, MongoDB Atlas & Leaflet
       </footer>
     </div>
   );

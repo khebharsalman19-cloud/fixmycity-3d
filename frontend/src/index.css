@@ -165,6 +165,182 @@ body {
   margin-top: 4px;
 }
 
+/* Day 4: Interactive Map Section */
+.map-section {
+  background-color: white;
+  border: 1px solid gainsboro;
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 12px lightgray;
+}
+
+.map-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.map-header h2 {
+  font-size: 20px;
+  color: midnightblue;
+  margin-bottom: 2px;
+}
+
+.map-subtitle {
+  font-size: 13px;
+  color: dimgray;
+}
+
+.map-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: darkslategray;
+  background-color: whitesmoke;
+  border: 1px solid gainsboro;
+  border-radius: 16px;
+  padding: 4px 10px;
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.legend-dot.dot-pending {
+  background-color: darkorange;
+}
+
+.legend-dot.dot-progress {
+  background-color: royalblue;
+}
+
+.legend-dot.dot-resolved {
+  background-color: forestgreen;
+}
+
+.legend-dot.dot-picked {
+  background-color: purple;
+}
+
+.fit-btn {
+  background-color: aliceblue;
+  color: navy;
+  border: 1px solid cornflowerblue;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.fit-btn:hover {
+  background-color: navy;
+  color: white;
+}
+
+.map-frame {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid silver;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.leaflet-map-box {
+  display: block;
+  width: 100%;
+  height: 360px;
+  min-height: 360px;
+}
+
+.map-footnote {
+  margin-top: 8px;
+  font-size: 12px;
+  color: dimgray;
+}
+
+/* Custom Leaflet Pins */
+.custom-pin-wrapper {
+  background-color: transparent;
+  border: none;
+}
+
+.pin-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 3px solid white;
+  box-shadow: 0 2px 6px gray;
+}
+
+.pin-dot.pin-pending {
+  background-color: darkorange;
+}
+
+.pin-dot.pin-in-progress {
+  background-color: royalblue;
+}
+
+.pin-dot.pin-resolved {
+  background-color: forestgreen;
+}
+
+.pin-dot.pin-picked {
+  width: 22px;
+  height: 22px;
+  background-color: purple;
+  border: 3px solid white;
+  box-shadow: 0 0 0 4px plum;
+}
+
+.map-popup {
+  min-width: 180px;
+  line-height: 1.45;
+}
+
+.map-popup-title {
+  display: block;
+  font-size: 14px;
+  color: midnightblue;
+  margin-bottom: 3px;
+}
+
+.map-popup-meta {
+  font-size: 12px;
+  color: slateblue;
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+
+.map-popup-loc {
+  font-size: 12px;
+  color: dimgray;
+}
+
+.map-popup-votes {
+  font-size: 12px;
+  color: darkgreen;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
 /* 2-Column Workspace */
 .workspace {
   display: flex;
@@ -240,6 +416,82 @@ textarea:focus {
 textarea {
   resize: vertical;
   min-height: 76px;
+}
+
+/* GPS Helper Box */
+.gps-box {
+  background-color: aliceblue;
+  border: 1px solid lightsteelblue;
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 14px;
+}
+
+.gps-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.gps-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: midnightblue;
+}
+
+.gps-buttons {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.gps-btn {
+  background-color: royalblue;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.gps-btn:hover {
+  background-color: navy;
+}
+
+.gps-btn:disabled {
+  background-color: gray;
+  cursor: not-allowed;
+}
+
+.clear-pin-btn {
+  background-color: white;
+  color: crimson;
+  border: 1px solid lightcoral;
+  border-radius: 8px;
+  padding: 5px 9px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.clear-pin-btn:hover {
+  background-color: mistyrose;
+}
+
+.gps-hint {
+  font-size: 12px;
+  color: dimgray;
+  margin-top: 4px;
+}
+
+.gps-box .form-group {
+  margin-bottom: 4px;
 }
 
 .submit-btn {
@@ -467,12 +719,28 @@ textarea {
   border-bottom: 1px solid whitesmoke;
 }
 
+.coords-pill {
+  background-color: lavender;
+  color: indigo;
+  padding: 1px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
 .card-actions {
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
   gap: 10px;
+}
+
+.left-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
 .upvote-btn {
@@ -495,6 +763,23 @@ textarea {
 .upvote-btn:disabled {
   cursor: not-allowed;
   opacity: 0.6;
+}
+
+.map-jump-btn {
+  background-color: lavender;
+  color: indigo;
+  border: 1px solid slateblue;
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.map-jump-btn:hover {
+  background-color: slateblue;
+  color: white;
 }
 
 .right-actions {
@@ -549,6 +834,11 @@ textarea {
     flex-direction: column;
     align-items: flex-start;
     padding: 16px 18px;
+  }
+
+  .leaflet-map-box {
+    height: 280px;
+    min-height: 280px;
   }
 
   .workspace {
