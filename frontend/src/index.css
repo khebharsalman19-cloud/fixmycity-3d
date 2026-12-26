@@ -99,7 +99,7 @@ body {
   font-size: 14px;
   font-weight: 600;
   box-shadow: 0 6px 16px gray;
-  z-index: 1000;
+  z-index: 3000;
 }
 
 /* Main Content */
@@ -163,6 +163,302 @@ body {
   font-weight: 700;
   color: midnightblue;
   margin-top: 4px;
+}
+
+/* Day 6: Analytics Dashboard Section */
+.analytics-section {
+  background-color: white;
+  border: 1px solid gainsboro;
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 12px lightgray;
+}
+
+.analytics-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.analytics-header h2 {
+  font-size: 20px;
+  color: midnightblue;
+  margin-bottom: 2px;
+}
+
+.analytics-subtitle {
+  font-size: 13px;
+  color: dimgray;
+}
+
+.export-csv-btn {
+  background-color: darkgreen;
+  color: white;
+  border: 1px solid forestgreen;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.export-csv-btn:hover {
+  background-color: forestgreen;
+  transform: translateY(-1px);
+}
+
+.export-csv-btn:disabled {
+  background-color: gray;
+  border-color: gray;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.resolution-box {
+  background-color: honeydew;
+  border: 1px solid forestgreen;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+}
+
+.resolution-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.resolution-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: darkgreen;
+}
+
+.resolution-stat {
+  font-size: 13px;
+  font-weight: 700;
+  color: midnightblue;
+}
+
+.resolution-track {
+  width: 100%;
+  height: 12px;
+  background-color: white;
+  border: 1px solid silver;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.resolution-fill {
+  height: 100%;
+  background-color: forestgreen;
+  border-radius: 10px;
+  transition: width 0.4s ease;
+}
+
+.analytics-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.analytics-card {
+  flex: 1;
+  min-width: 260px;
+  background-color: whitesmoke;
+  border: 1px solid gainsboro;
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.analytics-card h3 {
+  font-size: 15px;
+  color: midnightblue;
+  margin-bottom: 10px;
+}
+
+.analytics-empty {
+  font-size: 13px;
+  color: dimgray;
+}
+
+.bar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bar-row-btn {
+  width: 100%;
+  text-align: left;
+  background-color: white;
+  border: 1px solid gainsboro;
+  border-radius: 8px;
+  padding: 8px 10px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.bar-row-btn:hover {
+  border-color: royalblue;
+  background-color: aliceblue;
+}
+
+.bar-row-btn:disabled {
+  cursor: default;
+  opacity: 0.75;
+}
+
+.bar-row-btn:disabled:hover {
+  border-color: gainsboro;
+  background-color: white;
+}
+
+.bar-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+
+.bar-name {
+  font-weight: 700;
+  color: darkslategray;
+}
+
+.bar-count {
+  font-weight: 600;
+  color: dimgray;
+}
+
+.bar-track {
+  width: 100%;
+  height: 8px;
+  background-color: gainsboro;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 8px;
+  transition: width 0.35s ease;
+}
+
+.bar-fill.bar-road {
+  background-color: orangered;
+}
+
+.bar-fill.bar-streetlight {
+  background-color: darkgoldenrod;
+}
+
+.bar-fill.bar-garbage {
+  background-color: forestgreen;
+}
+
+.bar-fill.bar-water {
+  background-color: dodgerblue;
+}
+
+.bar-fill.bar-drainage {
+  background-color: teal;
+}
+
+.bar-fill.bar-other {
+  background-color: slateblue;
+}
+
+.bar-fill.bar-ward {
+  background-color: navy;
+}
+
+/* Top Priority List */
+.priority-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.priority-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: white;
+  border: 1px solid gainsboro;
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.priority-rank {
+  min-width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: navy;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.priority-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.priority-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: midnightblue;
+  margin-bottom: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.priority-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 11px;
+}
+
+.priority-votes {
+  color: royalblue;
+  font-weight: 700;
+}
+
+.priority-status {
+  color: dimgray;
+  font-weight: 600;
+}
+
+.priority-view-btn {
+  background-color: aliceblue;
+  color: navy;
+  border: 1px solid cornflowerblue;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.priority-view-btn:hover {
+  background-color: navy;
+  color: white;
 }
 
 /* Interactive Map Section */
@@ -688,7 +984,7 @@ textarea {
   color: dimgray;
 }
 
-/* Day 5: 3D Tilt Complaint Cards */
+/* 3D Tilt Complaint Cards */
 .cards-list {
   display: flex;
   flex-direction: column;
@@ -969,7 +1265,7 @@ textarea {
 .right-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 
@@ -978,6 +1274,28 @@ textarea {
   padding: 6px 10px;
   font-size: 13px;
   font-weight: 600;
+}
+
+.edit-btn {
+  background-color: lightyellow;
+  color: darkgoldenrod;
+  border: 1px solid goldenrod;
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.edit-btn:hover {
+  background-color: goldenrod;
+  color: white;
+}
+
+.edit-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
 }
 
 .delete-btn {
@@ -1070,7 +1388,7 @@ textarea {
   cursor: pointer;
 }
 
-/* Lightbox Photo Modal */
+/* Modals (Lightbox + Edit Complaint) */
 .lightbox-overlay {
   position: fixed;
   inset: 0;
@@ -1095,8 +1413,14 @@ textarea {
   max-width: 820px;
   background-color: white;
   border-radius: 14px;
-  padding: 16px;
+  padding: 18px;
   box-shadow: 0 12px 32px black;
+}
+
+.edit-dialog {
+  max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
 }
 
 .lightbox-header {
@@ -1143,6 +1467,49 @@ textarea {
   background-color: whitesmoke;
 }
 
+.edit-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.cancel-edit-btn {
+  background-color: white;
+  color: dimgray;
+  border: 1px solid silver;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cancel-edit-btn:hover {
+  background-color: whitesmoke;
+}
+
+.save-edit-btn {
+  background-color: navy;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.save-edit-btn:hover {
+  background-color: royalblue;
+}
+
+.save-edit-btn:disabled {
+  background-color: gray;
+  cursor: not-allowed;
+}
+
 /* Footer */
 .footer {
   background-color: midnightblue;
@@ -1177,6 +1544,10 @@ textarea {
 
   .board-panel {
     width: 100%;
+  }
+
+  .analytics-card {
+    min-width: 100%;
   }
 
   .form-row {

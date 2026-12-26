@@ -21,6 +21,7 @@ export default function ComplaintCard3D({
   onViewOnMap,
   onStatusChange,
   onSaveAfterPhoto,
+  onEdit,
   onDelete,
   onOpenPhoto
 }) {
@@ -53,8 +54,10 @@ export default function ComplaintCard3D({
   function resetTilt() {
     const card = cardRef.current;
     if (card) {
-      card.style.transform = "perspective(950px) rotateX(0deg) rotateY(0deg) translateY(0px)";
-      card.style.transition = "transform 0.35s ease, box-shadow 0.2s ease, border-color 0.2s ease";
+      card.style.transform =
+        "perspective(950px) rotateX(0deg) rotateY(0deg) translateY(0px)";
+      card.style.transition =
+        "transform 0.35s ease, box-shadow 0.2s ease, border-color 0.2s ease";
     }
     if (glareRef.current) {
       glareRef.current.style.opacity = "0";
@@ -78,7 +81,8 @@ export default function ComplaintCard3D({
     const rotateY = ((x - centerX) / centerX) * 4.5;
 
     card.style.transform = `perspective(950px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-4px)`;
-    card.style.transition = "transform 0.08s ease-out, box-shadow 0.2s ease, border-color 0.2s ease";
+    card.style.transition =
+      "transform 0.08s ease-out, box-shadow 0.2s ease, border-color 0.2s ease";
 
     if (glareRef.current) {
       glareRef.current.style.opacity = "0.26";
@@ -274,6 +278,18 @@ export default function ComplaintCard3D({
                 </option>
               ))}
             </select>
+
+            <button
+              type="button"
+              className="edit-btn"
+              disabled={isBusy}
+              onClick={() => {
+                resetTilt();
+                onEdit(item);
+              }}
+            >
+              Edit
+            </button>
 
             <button
               type="button"
